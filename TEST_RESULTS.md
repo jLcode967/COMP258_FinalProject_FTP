@@ -3,7 +3,7 @@
 **Student:** Jiahui Liu (Johnny)  
 **Course:** COMP-258 - Data Structures and Frameworks  
 **Project:** GUI FTP Server  
-**Manual testing date:** December 16, 2026
+**Manual testing dates:** December 16–17, 2026
 
 ## Test environment and scope
 
@@ -110,13 +110,13 @@ The initial NetBeans simultaneous-run configuration produced a `NoSuchMethodErro
 
 ## Version control and delivery (N10)
 
-| ID | Check | Status at documentation preparation |
+| ID | Check | Final status |
 |---|---|---|
 | N10.1 | SF1–SF3 remain separate and unchanged | Confirmed by separate NetBeans projects and folders, and by my confirmation that I did not edit them during FTP development. |
 | N10.2 | README and test results | Completed and reviewed. |
 | N10.3 | Repository cleanliness and configuration review | Passed. Git status, tracked files and ignore rules were verified. |
-| N10.4 | Final documentation commit and push | Pending. |
-| N10.5 | Fresh-clone build, smoke test and instructor access | Pending. |
+| N10.4 | Documentation commit and push | Passed. Both Markdown files were published, rendered correctly and linked successfully. |
+| N10.5 | Fresh-clone build, smoke test and instructor access | Passed on December 17, 2026. The public repository was cloned into a separate directory, all ten Java sources compiled successfully, both GUI clients connected and logged in, and retest.txt was uploaded and downloaded with matching SHA-256 hashes. Both clients terminated normally, the working tree remained clean and anonymous repository access was verified. |
 
 Verified remote source history on `master`:
 
@@ -124,8 +124,9 @@ Verified remote source history on `master`:
 |---|---|
 | `cdac7e5` | Add file transfer functionality to existing chat framework |
 | `d7ac005` | Fix invalid file paths and improve file transfer error handling. |
+| `523f513` | Add final project documentation and verified test results |
 
-Both commits were visible in GitHub's source package history. Delivery checks should be updated only when actually performed.
+All three commits were visible in the GitHub repository history. All planned delivery verification checks were completed successfully.
 
 ## Scope and lessons learned
 
