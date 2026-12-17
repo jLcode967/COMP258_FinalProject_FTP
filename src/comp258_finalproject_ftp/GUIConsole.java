@@ -10,6 +10,8 @@ import java.awt.event.*; // ActionListener and ActionEvent handle button clicks.
 import java.awt.*; // BorderLayout and GridLayout arrange the controls.
 import java.io.IOException;
 import java.nio.file.Path; // Holds the selected local file until Save is clicked.
+import java.nio.file.Files; // Checks whether the selected file exists and is valid.
+import java.nio.file.InvalidPathException; // Handles invalid paths from the file chooser.
 import java.util.ArrayList;
 
 /** Graphical alternative to ClientConsole, using the same ChatClient. */
@@ -154,12 +156,29 @@ public class GUIConsole extends JFrame implements ChatIF {
     }
 
     private void browse() {
-        JFileChooser chooser = new JFileChooser(); // Native Swing file selection dialog.
+        JFileChooser chooser = new JFileChooser(); // Swing file selection dialog.
         chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+
         // Cancel leaves the previous selection unchanged; no file is sent yet.
-        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            selectedFile = chooser.getSelectedFile().toPath();
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        try {
+            // Validate the new selection before replacing the previous file.
+            Path candidate = chooser.getSelectedFile().toPath();
+
+            if (!Files.isRegularFile(candidate)) {
+                display("Select an existing file.");
+                return;
+            }
+
+            selectedFile = candidate;
             selectedFileTxF.setText(selectedFile.getFileName().toString());
+
+        } catch (InvalidPathException e) {
+            // Quoted or malformed paths must not interrupt the Swing event thread.
+            display("Invalid file path. Remove quotation marks and try again.");
         }
     }
 
